@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +7,83 @@
     <title>Restaurant Reservation System</title>
 </head>
 <body>
-    <h1>Welcome to Our Restaurant</h1>
-    <p>Restaurant Reservation System</p>
-    <button>Book a Table</button>
+
+    <header>
+        <h1>Restaurant Reservation System</h1>
+
+        <nav>
+            <a href="#home">Home</a> |
+            <a href="#about">About</a> |
+            <a href="#reservation">Reservation</a> |
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section id="home">
+            <h2>Welcome to Our Restaurant</h2>
+            <p>Enjoy delicious food and book your table easily.</p>
+            <a href="#reservation">Book a Table</a>
+        </section>
+
+        <hr>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>Welcome to our restaurant. We provide quality food
+            and a comfortable dining experience.</p>
+        </section>
+
+        <hr>
+
+        <section id="reservation">
+            <h2>Book Your Table</h2>
+
+            <form>
+                <label>Name:</label>
+                <input type="text" placeholder="Enter your name">
+
+                <br><br>
+
+                <label>Email:</label>
+                <input type="email" placeholder="Enter your email">
+
+                <br><br>
+
+                <label>Date:</label>
+                <input type="date">
+
+                <br><br>
+
+                <label>Time:</label>
+                <input type="time">
+
+                <br><br>
+
+                <label>Guests:</label>
+                <input type="number" min="1" max="20" value="2">
+
+                <br><br>
+
+                <button type="submit">Book Now</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: restaurant@example.com</p>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>Copyright © 2026 Restaurant Reservation System</p>
+    </footer>
+
 </body>
 </html>
