@@ -1,0 +1,32 @@
+
+export function Reservation() {
+    return `
+        <section id="reservation">
+            <h2>Book Your Table</h2>
+
+            <form id="reservationForm">
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+
+                <label for="time">Time:</label>
+                <input type="time" id="time" required>
+
+                <label for="guests">Guests:</label>
+                <input type="number" id="guests"
+                       min="1" max="20" value="2" required>
+
+                <button type="submit">Book Now</button>
+
+            </form>
+
+            <p id="message"></p>
+        </section>
+    `;
+}
