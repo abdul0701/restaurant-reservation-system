@@ -5,7 +5,8 @@ import { About } from "./sections/about.js";
 import { Reservation } from "./sections/reservation.js";
 import { Contact } from "./sections/contact.js";
 import { Footer } from "./sections/footer.js";
-import { initializeReservation } from "./features/reservation.js";
+import { initializeReservation, loadReservations } from "./features/reservation.js";
+import { Admin } from "./sections/admin.js";
 
 const app = document.getElementById("app");
 
@@ -16,7 +17,9 @@ app.innerHTML = `
         ${About()}
         ${Reservation()}
         ${Contact()}
+        ${Admin()}
     </main>
     ${Footer()}
 `;
 initializeReservation();
+loadReservations();
