@@ -122,6 +122,61 @@ router.patch("/:id/cancel", async (req, res) => {
     }
 });
 
+//...............
+
+
+ // Update reservation status
+router.patch("/:id/status", async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        if (!Number.isInteger(Number(id)) || Number(id) < 1) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid reservation ID"
+            });
+        }
+
+        const allowedStatuses = ["confirmed", "completed"];
+
+        if (!allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid reservation status"
+            });
+        }
+
+        const [result] = await db.query(
+            `UPDATE reservations
+             SET status = ?
+             WHERE id = ? AND status != 'cancelled'`,
+            [status, id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Active reservation not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: `Reservation marked as ${status}`
+        });
+
+    } catch (error) {
+        console.error("Status update error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to update reservation status"
+        });
+    }
+});
+
+
 //............update api  
 // Update an existing reservation
 router.put("/:id", async (req, res) => {
