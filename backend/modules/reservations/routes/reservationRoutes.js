@@ -15,16 +15,16 @@ const router = express.Router();
 // Create reservation
 router.post("/", createReservationLimiter, createReservation);
 
-// Get all reservations
-router.get("/", getAllReservations);
+// // Get all reservations
+// router.get("/", getAllReservations);
 
-// Cancel reservation
-router.patch("/:id/cancel", cancelReservation);
+// // Cancel reservation
+// router.patch("/:id/cancel", cancelReservation);
 
-// Update reservation status
-router.patch("/:id/status", updateReservationStatus);
+// // Update reservation status
+// router.patch("/:id/status", updateReservationStatus);
 
-// Edit reservation
-router.put("/:id", updateReservation);
+// // Edit reservation
+// router.put("/:id", updateReservation);
 
 export default router;
