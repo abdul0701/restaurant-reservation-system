@@ -8,6 +8,6 @@ export function handleReservationError(
 
     if (messageElement) {
         messageElement.textContent =
-            error.message || defaultMessage;
+            error?.message || defaultMessage;
     }
 }

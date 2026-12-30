@@ -1,0 +1,68 @@
+/* =========================
+   ADMIN PANEL - DESKTOP
+========================= */
+
+#admin {
+    padding: 50px 40px;
+    margin-top: 30px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+#admin h2 {
+    margin: 0 0 15px;
+    text-align: center;
+    font-size: 32px;
+    color: #1f2937;
+}
+
+#admin h3 {
+    margin: 30px 0 20px;
+    font-size: 22px;
+    color: #374151;
+}
+
+/* Total reservations */
+#totalReservations {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    background: #1f2937;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Search and filter */
+#admin label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+#reservationSearch,
+#reservationFilter {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+#reservationSearch:focus,
+#reservationFilter:focus {
+    border-color: #f4b942;
+}
+
+/* Reservations list */
+#reservationsList {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    overflow-x: auto;
+}

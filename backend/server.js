@@ -2,41 +2,71 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import db from "./config/db.js";
-import reservationRoutes from "./routes/reservationRoutes.js";
+import reservationRoutes from "./modules/reservations/routes/reservationRoutes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { apiLimiter } from "./middleware/rateLimiter.js";
 
 dotenv.config();
+// Validate environment variables
+if (
+    !process.env.DB_SOCKET ||
+    !process.env.DB_USER ||
+    !process.env.DB_PASSWORD ||
+    !process.env.DB_NAME
+) {
+    console.error(
+        "Missing required database environment variables."
+    );
+    process.exit(1);
+}
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use(cors({
+    origin: ["http://127.0.0.1:5500",
+        "http://localhost:5500"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+// Apply rate limiter to all API routes
+app.use("/api", apiLimiter);
+app.use(express.json({
+    limit: "10kb"
+}));
 app.use("/api/reservations", reservationRoutes);
+// Global error handling middleware
+// app.use(errorHandler);
 
 app.get("/", (req, res) => {
     res.send("Restaurant Reservation Backend is Running!");
 });
 
-app.get("/api/test-db", async (req, res) => {
+app.get("/api/test-db", async (req, res, next) => {
     try {
         const [rows] = await db.query("SELECT DATABASE() AS databaseName");
 
-        res.json({
+        return res.status(200).json({
             success: true,
             message: "MySQL connected successfully!",
             database: rows[0].databaseName
         });
-    } catch (error) {
-        console.error("Database error:", error.message);
 
-        res.status(500).json({
-            success: false,
-            message: "Database connection failed"
-        });
+    } catch (error) {
+        return next(error);
     }
 });
 
+// Global error handling middleware
+// Keep this after all routes
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
+});
+
+server.on("error", (error) => {
+    console.error("Server startup error:", error.message);
+    process.exit(1);
 });

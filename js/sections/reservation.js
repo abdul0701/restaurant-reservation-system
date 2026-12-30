@@ -1,4 +1,3 @@
-
 export function Reservation() {
     return `
         <section id="reservation">
@@ -19,10 +18,24 @@ export function Reservation() {
                 <input type="time" id="time" required>
 
                 <label for="guests">Guests:</label>
-                <input type="number" id="guests"
-                       min="1" max="20" value="2" required>
+                <input
+                    type="number"
+                    id="guests"
+                    min="1"
+                    max="20"
+                    value="2"
+                    required
+                >
 
                 <button type="submit">Book Now</button>
+
+                <button
+                    type="button"
+                    id="cancelEditButton"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
 
             </form>
 

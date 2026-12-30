@@ -1,4 +1,9 @@
+
 export function validateReservation(reservationData) {
+
+    if (!reservationData || typeof reservationData !== "object" || Array.isArray(reservationData)) {
+        return "Invalid reservation data.";
+    }
 
     const {
         customer_name,
@@ -10,11 +15,13 @@ export function validateReservation(reservationData) {
 
     // Required fields validation
     if (
-        !customer_name ||
-        !email ||
+        !String(customer_name ?? "").trim() ||
+        !String(email ?? "").trim() ||
         !reservation_date ||
         !reservation_time ||
-        !guests
+        guests === "" ||
+        guests === null ||
+        guests === undefined
     ) {
         return "Please fill in all fields.";
     }
@@ -22,39 +29,60 @@ export function validateReservation(reservationData) {
     // Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailPattern.test(email)) {
+    if (!emailPattern.test(String(email).trim())) {
         return "Please enter a valid email address.";
     }
 
     // Guest validation
+    const guestCount = Number(guests);
+
     if (
-    !Number.isInteger(Number(guests)) ||
-    Number(guests) < 1 ||
-    Number(guests) > 20
-) {
-    return "Guests must be between 1 and 20.";
-}
-
-    // Past date validation
-    const selectedDate = new Date(
-        `${reservation_date}T00:00:00`
-    );
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (selectedDate < today) {
-        return "Past date reservations are not allowed.";
+        !Number.isInteger(guestCount) ||
+        guestCount < 1 ||
+        guestCount > 20
+    ) {
+        return "Guests must be between 1 and 20.";
     }
 
-    // Past time validation
-    const now = new Date();
+    // Date and time validation
+    // Strict date and time validation
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+    const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (
+        !datePattern.test(reservation_date) ||
+        !timePattern.test(reservation_time)
+    ) {
+        return "Please enter a valid reservation date and time.";
+    }
+
+    const [year, month, day] = reservation_date
+        .split("-")
+        .map(Number);
+
+    const [hour, minute] = reservation_time
+        .split(":")
+        .map(Number);
 
     const selectedDateTime = new Date(
-        `${reservation_date}T${reservation_time}:00`
+        year,
+        month - 1,
+        day,
+        hour,
+        minute
     );
 
-    if (selectedDateTime < now) {
+    // Check whether date is actually valid
+    if (
+        selectedDateTime.getFullYear() !== year ||
+        selectedDateTime.getMonth() !== month - 1 ||
+        selectedDateTime.getDate() !== day
+    ) {
+        return "Please enter a valid reservation date.";
+    }
+
+    // Past date and time validation
+    if (selectedDateTime < new Date()) {
         return "Please select a future date and time.";
     }
 

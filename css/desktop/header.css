@@ -1,0 +1,59 @@
+/* =========================
+   DESKTOP GLOBAL STYLES
+========================= */
+
+/* Header layout */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 5%;
+    background: #1f2937;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #f4b942;
+}
+
+/* Main content */
+main {
+    padding: 20px 5%;
+}
+
+/* Sections */
+section {
+    padding: 25px 0;
+}
+
+/* Footer */
+footer {
+    padding: 20px 5%;
+    background: #1f2937;
+    color: #ffffff;
+}

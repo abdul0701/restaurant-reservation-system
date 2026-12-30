@@ -1,4 +1,5 @@
-import {API_BASE_URL} from "../../../config/api.js";
+import { API_BASE_URL } from "../../../config/api.js";
+import { handleReservationError } from "../errors/handleReservationError.js";
 export function initializeEditReservation(listElement, onEdit) {
 
     if (listElement.dataset.editHandlerInitialized === "true") {
@@ -53,6 +54,14 @@ export function initializeEditReservation(listElement, onEdit) {
 
             // Send selected ID to main reservation module
             onEdit(reservationId);
+            // Show Cancel Edit button
+            const cancelEditButton = document.getElementById(
+                "cancelEditButton"
+            );
+
+            if (cancelEditButton) {
+                cancelEditButton.hidden = false;
+            }
 
             document.getElementById("message").textContent =
                 "Editing reservation ID: " + reservationId;
@@ -62,8 +71,11 @@ export function initializeEditReservation(listElement, onEdit) {
             });
 
         } catch (error) {
-            console.error("Edit reservation error:", error);
-            alert("Unable to load reservation details.");
+            handleReservationError(
+                error,
+                document.getElementById("message"),
+                "Unable to load reservation details."
+            );
         }
     });
 }
@@ -91,20 +103,22 @@ export async function updateReservation(
 
         if (!response.ok) {
             throw new Error(
-                result.message || "Unable to update reservation"
+                result.message || "Unable to fetch reservations."
             );
         }
-
-        messageElement.textContent =
-            "Reservation updated successfully!";
+        if (messageElement) {
+            messageElement.textContent =
+                "Reservation updated successfully!";
+        }
 
         return true;
 
     } catch (error) {
-        console.error("Update reservation error:", error);
-
-        messageElement.textContent =
-            error.message || "Unable to update reservation.";
+        handleReservationError(
+            error,
+            messageElement,
+            "Unable to update reservation."
+        );
 
         return false;
     }

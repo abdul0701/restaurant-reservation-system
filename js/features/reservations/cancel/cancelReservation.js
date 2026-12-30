@@ -1,4 +1,5 @@
 import {API_BASE_URL} from "../../../config/api.js";
+import {handleReservationError} from "../errors/handleReservationError.js";
 export function initializeCancelReservation(listElement, refreshReservations) {
 
     if (listElement.dataset.cancelHandlerInitialized === "true") {
@@ -15,11 +16,19 @@ export function initializeCancelReservation(listElement, refreshReservations) {
 
         const reservationId = button.dataset.id;
 
-        const confirmCancel = confirm(
-            "Are you sure you want to cancel this reservation?"
-        );
+        // Prevent duplicate cancellation
+if (button.disabled) {
+    return;
+}
 
-        if (!confirmCancel) return;
+const confirmCancel = confirm(
+    "Are you sure you want to cancel this reservation?"
+);
+
+if (!confirmCancel) return;
+
+button.disabled = true;
+button.textContent = "Cancelling...";
 
         try {
             const response = await fetch(
@@ -31,9 +40,15 @@ export function initializeCancelReservation(listElement, refreshReservations) {
 
             const result = await response.json();
 
-            if (!response.ok) {
-                throw new Error(result.message);
-            }
+if (!response.ok) {
+    throw new Error(
+        result.message || "Unable to cancel reservation."
+    );
+}
+
+if (!result || typeof result !== "object") {
+    throw new Error("Invalid server response.");
+}
 
             alert("Reservation cancelled successfully!");
 
@@ -41,8 +56,12 @@ export function initializeCancelReservation(listElement, refreshReservations) {
             await refreshReservations();
 
         } catch (error) {
-            console.error("Cancellation error:", error);
-            alert("Unable to cancel reservation.");
-        }
+    handleReservationError(error, null);
+    alert("Unable to cancel reservation.");
+}
+finally {
+    button.disabled = false;
+    button.textContent = "Cancel Booking";
+}
     });
 }

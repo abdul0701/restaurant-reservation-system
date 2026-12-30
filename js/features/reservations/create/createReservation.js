@@ -1,4 +1,5 @@
-import {API_BASE_URL} from "../../../config/api.js";
+import { API_BASE_URL } from "../../../config/api.js";
+import { handleReservationError } from "../errors/handleReservationError.js";
 export async function createReservation(
     reservationData,
     messageElement
@@ -19,20 +20,31 @@ export async function createReservation(
 
         if (!response.ok) {
             throw new Error(
-                result.message || "Unable to create reservation"
+                result.message || "Unable to create reservation."
             );
         }
 
-        messageElement.textContent =
-            "Reservation created successfully!";
+        if (
+            !result ||
+            typeof result !== "object" ||
+            Array.isArray(result)
+        ) {
+            throw new Error("Invalid server response.");
+        }
+
+        if (messageElement) {
+            messageElement.textContent =
+                "Reservation created successfully!";
+        }
 
         return true;
 
     } catch (error) {
-        console.error("Create reservation error:", error);
-
-        messageElement.textContent =
-            error.message || "Unable to create reservation.";
+        handleReservationError(
+            error,
+            messageElement,
+            "Unable to create reservation."
+        );
 
         return false;
     }

@@ -1,0 +1,84 @@
+/* =========================
+   RESERVATION - DESKTOP
+========================= */
+
+#reservation {
+    padding: 60px 40px;
+    margin-top: 30px;
+    background: #f8fafc;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#reservation h2 {
+    font-size: 32px;
+    color: #1f2937;
+    margin-bottom: 30px;
+}
+
+/* Reservation form */
+#reservation form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+#reservation label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+#reservation input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+#reservation input:focus {
+    border-color: #f4b942;
+    box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.15);
+}
+
+/* Buttons */
+#reservation button {
+    margin-top: 22px;
+    margin-right: 10px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #1f2937;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#reservation button:hover {
+    background: #374151;
+}
+
+/* Cancel edit button */
+#reservation #cancelEditButton {
+    background: #dc2626;
+}
+
+#reservation #cancelEditButton:hover {
+    background: #b91c1c;
+}
+
+/* Message */
+#reservation #message {
+    margin-top: 20px;
+    font-weight: 600;
+}

@@ -1,0 +1,18 @@
+/* =========================
+   FOOTER - DESKTOP
+========================= */
+
+footer {
+    padding: 25px 5%;
+    margin-top: 30px;
+    background: #1f2937;
+    color: #ffffff;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e5e7eb;
+}

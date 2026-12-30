@@ -1,0 +1,43 @@
+/* =========================
+   ADMIN PANEL - MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    #admin {
+        padding: 30px 15px;
+        margin-top: 20px;
+    }
+
+    #admin h2 {
+        font-size: 26px;
+    }
+
+    #admin h3 {
+        font-size: 19px;
+        margin: 22px 0 15px;
+    }
+
+    #totalReservations {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    #admin label {
+        font-size: 14px;
+    }
+
+    #reservationSearch,
+    #reservationFilter {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    #reservationsList {
+        padding: 12px;
+        margin-top: 20px;
+        overflow-x: auto;
+    }
+}

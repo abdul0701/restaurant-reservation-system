@@ -1,0 +1,47 @@
+/* =========================
+   HOME SECTION - DESKTOP
+========================= */
+
+#home {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #1f2937, #374151);
+    color: #ffffff;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+#home h2 {
+    font-size: 42px;
+    margin: 0 0 18px;
+    font-weight: 700;
+}
+
+#home p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e5e7eb;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+#home a {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #f4b942;
+    color: #1f2937;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+#home a:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}

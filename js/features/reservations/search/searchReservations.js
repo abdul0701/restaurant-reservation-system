@@ -1,7 +1,12 @@
-
 export function searchReservations(reservations, searchText) {
 
-    const searchValue = searchText.toLowerCase().trim();
+    if (!Array.isArray(reservations)) {
+        return [];
+    }
+
+    const searchValue = String(searchText ?? "")
+        .toLowerCase()
+        .trim();
 
     if (!searchValue) {
         return reservations;
@@ -10,10 +15,10 @@ export function searchReservations(reservations, searchText) {
     return reservations.filter(reservation => {
 
         const customerName =
-            reservation.customer_name.toLowerCase();
+            String(reservation.customer_name ?? "").toLowerCase();
 
         const email =
-            reservation.email.toLowerCase();
+            String(reservation.email ?? "").toLowerCase();
 
         return (
             customerName.includes(searchValue) ||

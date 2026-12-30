@@ -1,0 +1,38 @@
+/* =========================
+   MOBILE GLOBAL STYLES
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px 0;
+    }
+
+    footer {
+        padding: 20px;
+        text-align: center;
+    }
+}

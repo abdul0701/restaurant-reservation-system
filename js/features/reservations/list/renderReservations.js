@@ -1,7 +1,16 @@
-import {escapeHTML} from "../utils/escapeHTML.js";
+import { escapeHTML } from "../utils/escapeHTML.js";
 export function renderReservations(listElement, reservations) {
+    if (!listElement) {
+        console.error("Reservation list element not found.");
+        return;
+    }
 
-    if (reservations.length === 0) {
+    if (!Array.isArray(reservations)) {
+        listElement.textContent = "Invalid reservation data.";
+        return;
+    }
+
+    if (!Array.isArray(reservations) || reservations.length === 0) {
         listElement.textContent =
             "No reservations found for this status.";
         return;
@@ -17,9 +26,8 @@ export function renderReservations(listElement, reservations) {
             <p>Guests: ${escapeHTML(reservation.guests)}</p>
             <p>Status: ${escapeHTML(reservation.status)}</p>
 
-            ${
-                reservation.status !== "cancelled"
-                    ? `
+            ${reservation.status !== "cancelled"
+            ? `
                         <button type="button"
                             class="editReservation"
                             data-id="${escapeHTML(reservation.id)}">
@@ -27,23 +35,22 @@ export function renderReservations(listElement, reservations) {
                         </button>
 
                         <button type="button"
-                            class="cancelReservation"
-                            data-id="${reservation.id}">
-                            Cancel Booking
+                        class="cancelReservation"
+                        data-id="${escapeHTML(reservation.id)}">
+                        Cancel Booking
                         </button>
 
-                        ${
-                            reservation.status === "confirmed"
-                                ? `<button type="button"
+                        ${reservation.status === "confirmed"
+                ? `<button type="button"
                                     class="completeReservation"
-                                    data-id="${reservation.id}">
+                                    data-id="${escapeHTML(reservation.id)}">
                                     Mark Completed
                                    </button>`
-                                : "<p>Visit Completed</p>"
-                        }
-                    `
-                    : "<p>Booking Cancelled</p>"
+                : "<p>Visit Completed</p>"
             }
+                    `
+            : "<p>Booking Cancelled</p>"
+        }
         </div>
         <hr>
     `).join("");

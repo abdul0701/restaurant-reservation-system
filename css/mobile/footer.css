@@ -1,0 +1,17 @@
+/* =========================
+   FOOTER - MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    footer {
+        padding: 20px 15px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}

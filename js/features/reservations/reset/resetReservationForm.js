@@ -1,4 +1,11 @@
+
 export function resetReservationForm(form, message) {
+
+    // Check whether form exists
+    if (!form) {
+        console.error("Reservation form element not found.");
+        return;
+    }
 
     // Reset all form fields
     form.reset();
@@ -9,13 +16,15 @@ export function resetReservationForm(form, message) {
     if (dateInput) {
         const today = new Date();
 
-        const localDate = new Date(
-            today.getTime() - today.getTimezoneOffset() * 60000
-        ).toISOString().split("T")[0];
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
 
-        dateInput.min = localDate;
+        dateInput.min = `${year}-${month}-${day}`;
     }
 
     // Clear message after reset
-    message.textContent = "";
+    if (message) {
+        message.textContent = "";
+    }
 }

@@ -1,4 +1,5 @@
-import {API_BASE_URL} from "../../../config/api.js";
+import { API_BASE_URL } from "../../../config/api.js";
+import { handleReservationError } from "../errors/handleReservationError.js";
 export function initializeUpdateStatus(listElement, refreshReservations) {
 
     if (listElement.dataset.statusHandlerInitialized === "true") {
@@ -16,12 +17,21 @@ export function initializeUpdateStatus(listElement, refreshReservations) {
         if (!completeButton) return;
 
         const reservationId = completeButton.dataset.id;
+        // Prevent duplicate status updates
+        if (completeButton.disabled) { return; }
 
         const confirmComplete = confirm(
             "Mark this reservation as completed?"
         );
 
         if (!confirmComplete) return;
+        // Prevent duplicate status updates
+        if (completeButton.disabled) {
+            return;
+        }
+
+        completeButton.disabled = true;
+        completeButton.textContent = "Updating...";
 
         try {
             const response = await fetch(
@@ -40,7 +50,13 @@ export function initializeUpdateStatus(listElement, refreshReservations) {
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.message);
+                throw new Error(
+                    result.message || "Unable to update reservation status."
+                );
+            }
+
+            if (!result || typeof result !== "object") {
+                throw new Error("Invalid server response.");
             }
 
             alert("Reservation marked as completed!");
@@ -48,8 +64,12 @@ export function initializeUpdateStatus(listElement, refreshReservations) {
             await refreshReservations();
 
         } catch (error) {
-            console.error("Status update error:", error);
+            handleReservationError(error, null);
             alert("Unable to update reservation status.");
+        }
+        finally {
+            completeButton.disabled = false;
+            completeButton.textContent = "Mark Completed";
         }
     });
 }

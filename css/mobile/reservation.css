@@ -1,0 +1,43 @@
+/* =========================
+   RESERVATION - MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    #reservation {
+        padding: 35px 15px;
+        margin-top: 20px;
+    }
+
+    #reservation h2 {
+        font-size: 26px;
+        margin-bottom: 22px;
+    }
+
+    #reservation form {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    #reservation label {
+        font-size: 14px;
+        margin: 13px 0 7px;
+    }
+
+    #reservation input {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    #reservation button {
+        width: 100%;
+        margin: 15px 0 0;
+        padding: 13px;
+        font-size: 15px;
+    }
+
+    #reservation #message {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}

@@ -1,0 +1,25 @@
+/* =========================
+   HOME SECTION - MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    #home {
+        min-height: 350px;
+        padding: 50px 18px;
+    }
+
+    #home h2 {
+        font-size: 29px;
+    }
+
+    #home p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    #home a {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+}
