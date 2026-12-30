@@ -17,3 +17,6 @@ npm-debug.log*
 
 # Editor settings
 .vscode/
+
+# Local database backups
+*.sql

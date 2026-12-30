@@ -8,8 +8,11 @@ import { apiLimiter } from "./middleware/rateLimiter.js";
 
 dotenv.config();
 // Validate environment variables
+const hasDatabaseConnection =
+    process.env.DB_SOCKET || process.env.DB_HOST;
+
 if (
-    !process.env.DB_SOCKET ||
+    !hasDatabaseConnection ||
     !process.env.DB_USER ||
     !process.env.DB_PASSWORD ||
     !process.env.DB_NAME
