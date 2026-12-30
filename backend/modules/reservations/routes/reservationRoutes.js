@@ -16,7 +16,7 @@ const router = express.Router();
 router.post("/", createReservationLimiter, createReservation);
 
 // // Get all reservations
-// router.get("/", getAllReservations);
+router.get("/", getAllReservations);
 
 // // Cancel reservation
 // router.patch("/:id/cancel", cancelReservation);
