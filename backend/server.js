@@ -25,12 +25,19 @@ if (
 
 const app = express();
 
+
+const allowedOrigins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-    origin: ["http://127.0.0.1:5500",
-        "http://localhost:5500"],
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 // Apply rate limiter to all API routes
 app.use("/api", apiLimiter);
 app.use(express.json({
