@@ -2,6 +2,7 @@
 export function Admin() {
     return `
         <section id="admin">
+
             <h2>Admin Panel</h2>
 
             <h3>All Reservations</h3>
@@ -9,15 +10,17 @@ export function Admin() {
             <p id="totalReservations">
                 Total Reservations: Loading...
             </p>
-            <label for="reservationSearch">
-    Search Reservation:
-</label>
 
-<input
-    type="text"
-    id="reservationSearch"
-    placeholder="Search by customer name or email..."
->
+            <label for="reservationSearch">
+                Search Reservation:
+            </label>
+
+            <input
+                type="text"
+                id="reservationSearch"
+                placeholder="Search by customer name or email..."
+            >
+
             <label for="reservationFilter">
                 Filter Reservations:
             </label>
@@ -32,6 +35,7 @@ export function Admin() {
             <div id="reservationsList">
                 Loading reservations...
             </div>
+
         </section>
     `;
 }

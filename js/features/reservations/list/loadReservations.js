@@ -34,8 +34,18 @@ export async function loadReservations(onEdit = () => { }) {
     }
 
     try {
-        const response = await fetch(
-            `${API_BASE_URL}/reservations`);
+        const token = sessionStorage.getItem("adminToken");
+
+        if (!token) {
+            throw new Error("Please login to access reservations.");
+        }
+
+        const response = await fetch(`${API_BASE_URL}/reservations`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
 
         const result = await response.json();
 

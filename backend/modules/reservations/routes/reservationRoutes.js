@@ -20,8 +20,8 @@ router.post("/", createReservationLimiter, createReservation);
 router.get("/", authenticateAdmin, getAllReservations);
 
 // Admin APIs - enable after authentication integration.
-// router.patch("/:id/cancel", authenticateAdmin, cancelReservation);
-// router.patch("/:id/status", authenticateAdmin, updateReservationStatus);
-// router.put("/:id", authenticateAdmin, updateReservation);
+router.patch("/:id/cancel", authenticateAdmin, cancelReservation);
+router.patch("/:id/status", authenticateAdmin, updateReservationStatus);
+router.put("/:id", authenticateAdmin, updateReservation);
 
 export default router;

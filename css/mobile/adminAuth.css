@@ -1,0 +1,40 @@
+
+/* Admin Authentication - Mobile */
+
+@media (max-width: 768px) {
+
+    #adminAuth {
+        min-height: 70vh;
+        padding: 30px 15px;
+    }
+
+    .admin-auth-container {
+        width: 100%;
+        max-width: 450px;
+        padding: 25px 18px;
+    }
+
+    .admin-auth-container h2 {
+        font-size: 24px;
+    }
+
+    .admin-auth-container h3 {
+        font-size: 19px;
+    }
+
+    .admin-auth-tabs button {
+        padding: 11px 8px;
+        font-size: 14px;
+    }
+
+    .admin-auth-container input {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .admin-auth-container form button {
+        padding: 13px;
+        font-size: 15px;
+    }
+
+}
