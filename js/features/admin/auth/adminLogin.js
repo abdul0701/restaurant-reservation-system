@@ -80,12 +80,26 @@ export function initializeAdminLogin() {
             message.style.color = "green";
 
             // Hide Admin Login Section
+            // Hide Admin Authentication
             document.getElementById("adminAuth").hidden = true;
+
+            // Keep Public Website hidden
+            document.getElementById("publicWebsite").hidden = true;
+
+            // Keep Main Header hidden
+            document.querySelector("header").hidden = true;
+
+            // Hide Admin Login button
+            const adminLoginToggle = document.getElementById("adminLoginToggle");
+
+            if (adminLoginToggle) {
+                adminLoginToggle.hidden = true;
+            }
 
             // Show Admin Dashboard
             document.getElementById("adminDashboard").hidden = false;
 
-            // Load Admin Reservations
+            // Load reservations
             await loadReservations();
 
             // Dashboard display logic will be connected next.

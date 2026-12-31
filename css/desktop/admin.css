@@ -89,3 +89,14 @@
 #adminLogoutButton:hover {
     background: #b91c1c;
 }
+
+/* Admin Authentication Visibility */
+
+#adminAuth[hidden],
+#adminLoginForm[hidden],
+#adminSignupForm[hidden],
+#adminDashboard[hidden],
+#publicWebsite[hidden],
+header[hidden] {
+    display: none !important;
+}

@@ -1,7 +1,7 @@
 
 export function AdminAuth() {
     return `
-        <section id="adminAuth">
+        <section id="adminAuth" hidden>
             <div class="admin-auth-container">
                 <h2>Restaurant Admin</h2>
 

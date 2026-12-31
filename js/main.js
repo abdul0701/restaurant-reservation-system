@@ -12,6 +12,7 @@ import { initializeAdminAuthTabs } from "./features/admin/auth/adminAuthTabs.js"
 import { initializeAdminLogin } from "./features/admin/auth/adminLogin.js";
 import { initializeAdminLogout } from "./features/admin/auth/adminLogout.js";
 import { initializeAdminSession } from "./features/admin/auth/adminSession.js";
+import { initializeAdminLoginToggle } from "./features/admin/auth/adminLoginToggle.js";
 
 const app = document.getElementById("app");
 
@@ -22,24 +23,26 @@ if (!app) {
 } else {
 
     app.innerHTML = `
-        ${Header()}
+    ${Header()}
 
-        <main>
+    <main>
+        <!-- Public Website -->
+        <div id="publicWebsite">
             ${Home()}
             ${About()}
             ${Reservation()}
             ${Contact()}
+            ${Footer()}
+        </div>
 
-            <!-- Admin Authentication -->
-            ${AdminAuth()}
+        <!-- Admin Authentication -->
+        ${AdminAuth()}
 
-            <!-- Admin Dashboard -->
-            <div id="adminDashboard" hidden>
-                ${Admin()}
-            </div>
-        </main>
-
-        ${Footer()}
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" hidden>
+            ${Admin()}
+        </div>
+    </main>
     `;
 
     // Initialize customer reservation form
@@ -51,5 +54,6 @@ if (!app) {
     initializeAdminLogout();
     // Automatically Verify Admin Session on Page Load
     initializeAdminSession();
+    initializeAdminLoginToggle();
 
 }
