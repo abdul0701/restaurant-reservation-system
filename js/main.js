@@ -11,6 +11,7 @@ import { AdminAuth } from "./sections/adminAuth.js";
 import { initializeAdminAuthTabs } from "./features/admin/auth/adminAuthTabs.js";
 import { initializeAdminLogin } from "./features/admin/auth/adminLogin.js";
 import { initializeAdminLogout } from "./features/admin/auth/adminLogout.js";
+import { initializeAdminSession } from "./features/admin/auth/adminSession.js";
 
 const app = document.getElementById("app");
 
@@ -43,11 +44,12 @@ if (!app) {
 
     // Initialize customer reservation form
     initializeReservation();
-
     // Initialize Admin Login / Create Account tabs
     initializeAdminAuthTabs();
     // Initialize Admin Login
     initializeAdminLogin();
     initializeAdminLogout();
+    // Automatically Verify Admin Session on Page Load
+    initializeAdminSession();
 
 }

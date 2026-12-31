@@ -1,3 +1,4 @@
+console.log("UPDATED ADMIN SERVICE LOADED");
 import db from "../../../config/db.js";
 import bcrypt from "bcryptjs";
 
@@ -11,6 +12,7 @@ export async function verifyAdminCredentials(username, password) {
     );
 
     if (admins.length === 0) {
+        console.warn("Admin login failed: Username not found.");
         return null;
     }
 
@@ -22,6 +24,7 @@ export async function verifyAdminCredentials(username, password) {
     );
 
     if (!isPasswordValid) {
+        console.warn("Admin login failed: Password mismatch.");
         return null;
     }
 

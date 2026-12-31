@@ -45,3 +45,17 @@ export async function adminLogin(req, res, next) {
         return next(error);
     }
 }
+
+
+export function getAdminSession(req, res) {
+
+    return res.status(200).json({
+        success: true,
+        message: "Admin session is valid.",
+        admin: {
+            id: req.admin.id,
+            username: req.admin.username
+        }
+    });
+
+}
