@@ -25,3 +25,17 @@ export const createReservationLimiter = rateLimit({
         message: "Too many reservation attempts. Please try again later."
     }
 });
+
+
+// Admin Login Rate Limiter
+export const adminLoginLimiter = rateLimit({
+    windowMs: 1 * 60 * 1000, // 15 minutes
+    limit: 100, // Maximum 100 login attempts
+    standardHeaders: true,
+    legacyHeaders: false,
+
+    message: {
+        success: false,
+        message: "Too many login attempts. Please try again after 15 minutes."
+    }
+});

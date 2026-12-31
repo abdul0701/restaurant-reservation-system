@@ -1,6 +1,7 @@
 
 import express from "express";
 import { createReservationLimiter } from "../../../middleware/rateLimiter.js";
+import { authenticateAdmin } from "../../../middleware/authenticateAdmin.js";
 
 import {
     createReservation,
@@ -15,8 +16,9 @@ const router = express.Router();
 // Create reservation
 router.post("/", createReservationLimiter, createReservation);
 
-// // Get all reservations
-// router.get("/", getAllReservations);
+// Get all reservations
+
+router.get("/", authenticateAdmin, getAllReservations);
 
 // // Cancel reservation
 // router.patch("/:id/cancel", cancelReservation);

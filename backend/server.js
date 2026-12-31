@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import db from "./config/db.js";
 import reservationRoutes from "./modules/reservations/routes/reservationRoutes.js";
+import adminRoutes from "./modules/admin/routes/adminRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { apiLimiter } from "./middleware/rateLimiter.js";
 
@@ -26,6 +27,7 @@ if (
 const app = express();
 
 
+
 const allowedOrigins = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
@@ -38,12 +40,14 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
+
 // Apply rate limiter to all API routes
 app.use("/api", apiLimiter);
 app.use(express.json({
     limit: "10kb"
 }));
 app.use("/api/reservations", reservationRoutes);
+app.use("/api/admin", adminRoutes);
 // Global error handling middleware
 // app.use(errorHandler);
 

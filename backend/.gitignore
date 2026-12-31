@@ -1,0 +1,17 @@
+# Environment variables
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# SSL certificates
+certs/*
+!certs/ca.pem
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
