@@ -5,14 +5,12 @@ import { About } from "./sections/about.js";
 import { Reservation } from "./sections/reservation.js";
 import { Contact } from "./sections/contact.js";
 import { Footer } from "./sections/footer.js";
-
 import { initializeReservation } from "./features/reservation.js";
-
 import { Admin } from "./sections/admin.js";
 import { AdminAuth } from "./sections/adminAuth.js";
-
-import { initializeAdminAuthTabs} from "./features/admin/auth/adminAuthTabs.js";
-import {initializeAdminLogin} from "./features/admin/auth/adminLogin.js";
+import { initializeAdminAuthTabs } from "./features/admin/auth/adminAuthTabs.js";
+import { initializeAdminLogin } from "./features/admin/auth/adminLogin.js";
+import { initializeAdminLogout } from "./features/admin/auth/adminLogout.js";
 
 const app = document.getElementById("app");
 
@@ -49,6 +47,7 @@ if (!app) {
     // Initialize Admin Login / Create Account tabs
     initializeAdminAuthTabs();
     // Initialize Admin Login
-initializeAdminLogin();
+    initializeAdminLogin();
+    initializeAdminLogout();
 
 }

@@ -3,7 +3,18 @@ export function Admin() {
     return `
         <section id="admin">
 
-            <h2>Admin Panel</h2>
+            <div class="admin-header">
+
+                <h2>Admin Panel</h2>
+
+                <button
+                    type="button"
+                    id="adminLogoutButton"
+                >
+                    Logout
+                </button>
+
+            </div>
 
             <h3>All Reservations</h3>
 

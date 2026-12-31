@@ -41,3 +41,22 @@
         overflow-x: auto;
     }
 }
+
+/* Admin Header - Mobile */
+@media (max-width: 768px) {
+
+    .admin-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .admin-header h2 {
+        font-size: 22px;
+    }
+
+    #adminLogoutButton {
+        padding: 9px 15px;
+        font-size: 14px;
+    }
+
+}
