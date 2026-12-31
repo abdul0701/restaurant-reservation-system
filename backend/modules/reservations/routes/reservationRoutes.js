@@ -13,20 +13,15 @@ import {
 
 const router = express.Router();
 
-// Create reservation
+// Public customer booking API
 router.post("/", createReservationLimiter, createReservation);
 
-// Get all reservations
-
+// Admin-only reservations API
 router.get("/", authenticateAdmin, getAllReservations);
 
-// // Cancel reservation
-// router.patch("/:id/cancel", cancelReservation);
-
-// // Update reservation status
-// router.patch("/:id/status", updateReservationStatus);
-
-// // Edit reservation
-// router.put("/:id", updateReservation);
+// Admin APIs - enable after authentication integration.
+// router.patch("/:id/cancel", authenticateAdmin, cancelReservation);
+// router.patch("/:id/status", authenticateAdmin, updateReservationStatus);
+// router.put("/:id", authenticateAdmin, updateReservation);
 
 export default router;

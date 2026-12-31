@@ -1,13 +1,17 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import db from "./config/db.js";
+
 import reservationRoutes from "./modules/reservations/routes/reservationRoutes.js";
 import adminRoutes from "./modules/admin/routes/adminRoutes.js";
+
 import { errorHandler } from "./middleware/errorHandler.js";
 import { apiLimiter } from "./middleware/rateLimiter.js";
 
 dotenv.config();
+
 // Validate environment variables
 const hasDatabaseConnection =
     process.env.DB_SOCKET || process.env.DB_HOST;
@@ -26,38 +30,43 @@ if (
 
 const app = express();
 
-
-
+// Allowed frontend origins
 const allowedOrigins = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
+// CORS configuration
 app.use(cors({
     origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
-
 // Apply rate limiter to all API routes
 app.use("/api", apiLimiter);
+
+// Parse JSON requests
 app.use(express.json({
     limit: "10kb"
 }));
+
+// Register API routes
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/admin", adminRoutes);
-// Global error handling middleware
-// app.use(errorHandler);
 
+// Root route
 app.get("/", (req, res) => {
     res.send("Restaurant Reservation Backend is Running!");
 });
 
+// Database connection test
 app.get("/api/test-db", async (req, res, next) => {
     try {
-        const [rows] = await db.query("SELECT DATABASE() AS databaseName");
+        const [rows] = await db.query(
+            "SELECT DATABASE() AS databaseName"
+        );
 
         return res.status(200).json({
             success: true,
@@ -71,9 +80,9 @@ app.get("/api/test-db", async (req, res, next) => {
 });
 
 // Global error handling middleware
-// Keep this after all routes
 app.use(errorHandler);
 
+// Start server
 const PORT = process.env.PORT || 5001;
 
 const server = app.listen(PORT, () => {
