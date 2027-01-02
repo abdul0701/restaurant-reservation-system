@@ -13,11 +13,9 @@ export function handleReservationSubmit(
     getEditingId,
     clearEditingId,
     refreshReservations,
-    submitButton
+    submitButton,
+    onEditFinished = () => {}
 ) {
-
-
-    // Check required elements
     if (!form || !message || !dateInput || !guestsInput) {
         console.error("Required reservation form elements are missing.");
         return;
@@ -26,22 +24,20 @@ export function handleReservationSubmit(
     if (
         typeof getEditingId !== "function" ||
         typeof clearEditingId !== "function" ||
-        typeof refreshReservations !== "function"
+        typeof refreshReservations !== "function" ||
+        typeof onEditFinished !== "function"
     ) {
         console.error("Reservation form callbacks are invalid.");
         return;
     }
 
-
+    if (form.dataset.submitHandlerInitialized === "true") return;
+    form.dataset.submitHandlerInitialized = "true";
 
     form.addEventListener("submit", async function (event) {
-
         event.preventDefault();
 
-        // Prevent duplicate submission
-        if (form.dataset.submitting === "true") {
-            return;
-        }
+        if (form.dataset.submitting === "true") return;
 
         const nameInput = document.getElementById("name");
         const emailInput = document.getElementById("email");
@@ -60,32 +56,31 @@ export function handleReservationSubmit(
             guests: Number(guestsInput.value)
         };
 
-        // Validate reservation
-        const validationError = validateReservation(
-            reservationData
-        );
+        const validationError = validateReservation(reservationData);
 
         if (validationError) {
             message.textContent = validationError;
             return;
         }
 
-        // Start submission
         form.dataset.submitting = "true";
+
+        const editingId = getEditingId();
+        const isEditing = Boolean(editingId);
 
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.textContent = "Booking...";
+            submitButton.textContent = isEditing ? "Updating..." : "Booking...";
         }
 
-        message.textContent = "Submitting your reservation...";
+        message.textContent = isEditing
+            ? "Updating reservation..."
+            : "Submitting your reservation...";
 
         try {
-            const editingId = getEditingId();
-
             let success;
 
-            if (editingId) {
+            if (isEditing) {
                 success = await updateReservation(
                     editingId,
                     reservationData,
@@ -101,30 +96,27 @@ export function handleReservationSubmit(
             if (!success) return;
 
             clearEditingId();
-
             resetReservationForm(form, message);
 
             await refreshReservations();
 
-        } catch (error) {
+            if (isEditing) {
+                onEditFinished();
+            }
 
+        } catch (error) {
             handleReservationError(
                 error,
                 message,
                 "Unable to complete booking."
             );
-
         } finally {
-
-            // Reset submission status
             form.dataset.submitting = "false";
 
-            // Enable button again
             if (submitButton) {
                 submitButton.disabled = false;
                 submitButton.textContent = "Book Now";
             }
-
         }
     });
 }

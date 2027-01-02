@@ -1,7 +1,18 @@
 export function Reservation() {
     return `
         <section id="reservation">
-            <h2>Book Your Table</h2>
+    <div class="reservation-header">
+        <h2>Book Your Table</h2>
+
+        <button
+            type="button"
+            id="closeAdminEditReservation"
+            hidden
+            aria-label="Close Edit Booking"
+        >
+            &times;
+        </button>
+    </div>
 
             <form id="reservationForm">
 

@@ -16,6 +16,8 @@ export function Admin() {
 
             </div>
 
+            <div id="adminEditReservationContainer" hidden></div>
+
             <h3>All Reservations</h3>
 
             <p id="totalReservations">

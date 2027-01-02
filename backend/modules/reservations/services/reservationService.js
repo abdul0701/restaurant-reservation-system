@@ -80,47 +80,99 @@ export async function updateReservationStatusService(id, status) {
     return result.affectedRows;
 }
 
+
 // Update reservation in database
 export async function updateReservationService(id, reservationData) {
-    const {
-        customer_name,
-        email,
-        reservation_date,
-        reservation_time,
-        guests
-    } = reservationData;
 
-    // Check duplicate reservation slot
-    const [existingReservations] = await db.query(
-        `SELECT id FROM reservations
-         WHERE reservation_date = ?
-         AND reservation_time = ?
-         AND status != 'cancelled'
-         AND id != ?`,
-        [reservation_date, reservation_time, id]
-    );
-
-    if (existingReservations.length > 0) {
-        return { conflict: true };
-    }
-
-    // Update reservation
-    const [result] = await db.query(
-        `UPDATE reservations
-         SET customer_name = ?,
-             email = ?,
-             reservation_date = ?,
-             reservation_time = ?,
-             guests = ?
-         WHERE id = ? AND status != 'cancelled'`,
-        [
+    // Fetch existing reservation
+    const [rows] = await db.query(
+        `SELECT
+            id,
             customer_name,
             email,
-            reservation_date,
-            reservation_time,
+            DATE_FORMAT(reservation_date, '%Y-%m-%d') AS reservation_date,
+            TIME_FORMAT(reservation_time, '%H:%i:%s') AS reservation_time,
             guests,
-            id
-        ]
+            status
+         FROM reservations
+         WHERE id = ? AND status != 'cancelled'`,
+        [id]
+    );
+
+    if (rows.length === 0) {
+        return { conflict: false, affectedRows: 0 };
+    }
+
+    const existing = rows[0];
+
+    // Merge submitted fields with existing values
+    const updated = {
+        customer_name: reservationData.customer_name ?? existing.customer_name,
+        email: reservationData.email ?? existing.email,
+        reservation_date: reservationData.reservation_date ?? existing.reservation_date,
+        reservation_time: reservationData.reservation_time ?? existing.reservation_time,
+        guests: reservationData.guests ?? existing.guests
+    };
+
+    // Identify only changed fields
+    const fields = [];
+    const values = [];
+
+    for (const key of Object.keys(updated)) {
+
+        let oldValue = existing[key];
+        let newValue = updated[key];
+
+        if (key === "reservation_time") {
+            oldValue = String(oldValue).slice(0, 5);
+            newValue = String(newValue).slice(0, 5);
+        }
+
+        if (String(oldValue) !== String(newValue)) {
+            fields.push(`${key} = ?`);
+            values.push(updated[key]);
+        }
+    }
+
+    // No changes submitted
+    if (fields.length === 0) {
+        return {
+            conflict: false,
+            affectedRows: 1,
+            unchanged: true
+        };
+    }
+
+    // Check duplicate reservation slot
+    if (
+        updated.reservation_date !== existing.reservation_date ||
+        String(updated.reservation_time).slice(0, 5) !==
+        String(existing.reservation_time).slice(0, 5)
+    ) {
+        const [conflicts] = await db.query(
+            `SELECT id FROM reservations
+             WHERE reservation_date = ?
+             AND reservation_time = ?
+             AND status != 'cancelled'
+             AND id != ?`,
+            [
+                updated.reservation_date,
+                updated.reservation_time,
+                id
+            ]
+        );
+
+        if (conflicts.length > 0) {
+            return { conflict: true };
+        }
+    }
+
+    // Update only changed columns
+    const [result] = await db.query(
+        `UPDATE reservations
+         SET ${fields.join(", ")}
+         WHERE id = ? AND status != 'cancelled'`,
+        [...values, id]
     );
 
     return {
